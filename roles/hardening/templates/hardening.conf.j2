@@ -1,0 +1,5 @@
+# managed by Ansible
+{% for module in hardening_blocked_modules %}
+blacklist {{ module }}
+install {{ module }} /bin/false
+{% endfor %}

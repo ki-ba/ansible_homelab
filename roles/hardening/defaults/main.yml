@@ -8,3 +8,12 @@ hardening_ssh_allowed_group: sshusers
 
 hardening_ssh_allowed_users:
   - ansible
+
+# defaults/main.yml
+hardening_blocked_modules:
+  - dccp
+  - sctp
+  - rds
+  - tipc
+  - usb-storage
+  - firewire-core
