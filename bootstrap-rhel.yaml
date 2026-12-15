@@ -1,0 +1,10 @@
+- name: Bootstrap RHEL hosts
+  become: true
+  hosts: rhelhosts
+  tasks:
+    - name: Activate machine
+      community.general.redhat_subscription:
+        state: present
+        org_id: "{{ rhsm_org_id }}"
+        activationkey: "{{ rhsm_activation_key }}"
+      no_log: true
