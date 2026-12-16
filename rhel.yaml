@@ -1,0 +1,9 @@
+- name: My first RHEL play
+  become: true
+  hosts: rhelhosts
+  roles:
+    - rhel_base
+    - rhel_hardening
+  tasks:
+    - name: Ping every host
+      ansible.builtin.ping:

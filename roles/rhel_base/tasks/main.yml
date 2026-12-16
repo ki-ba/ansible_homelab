@@ -1,0 +1,17 @@
+- name: Set hostname
+  ansible.builtin.hostname:
+    name: "{{ inventory_hostname }}"
+    use: systemd
+- name: Install packages
+  ansible.builtin.dnf:
+    name: "{{ rhel_base_packages }}"
+    update_cache: true
+    state: present
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ rhel_base_timezone }}"
+- name: Enable and start chrony
+  ansible.builtin.service:
+    name: chronyd
+    state: started
+    enabled: true
