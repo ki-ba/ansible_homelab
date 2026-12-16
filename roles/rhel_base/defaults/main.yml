@@ -5,4 +5,4 @@ rhel_base_packages:
   - vim-enhanced
   - qemu-guest-agent
 rhel_base_timezone: UTC
-# defaults file for roles/rhel--
+# defaults file for roles/rhel
