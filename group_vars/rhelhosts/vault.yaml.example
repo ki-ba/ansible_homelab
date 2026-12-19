@@ -1,4 +1,4 @@
 # should be managed by ansible-vault and sit encrypted.
 rhsm_org_id:
 rhsm_activation_key:
-personal_password:
+personal_password_hash:

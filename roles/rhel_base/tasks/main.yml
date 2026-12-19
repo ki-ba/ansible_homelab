@@ -18,8 +18,8 @@
 - name: Add personal user
   ansible.builtin.user:
     name: "{{ personal_user }}"
-    password: "{{ personal_password | password_hash('sha512') }}"
-    update_password: on_create
+    password: "{{ personal_password_hash }}"
+    update_password: always
     groups: wheel
     append: true
 - name: Add personal user SSH public key
