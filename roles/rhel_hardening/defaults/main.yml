@@ -1,4 +1,5 @@
 ---
+rhel_hardening_ssh_allowed_group: sshusers
 rhel_hardening_ssh_allowed_users:
   - ansible
 rhel_hardening_blocked_modules:

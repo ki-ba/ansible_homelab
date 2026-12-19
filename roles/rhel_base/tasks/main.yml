@@ -15,3 +15,14 @@
     name: chronyd
     state: started
     enabled: true
+- name: Add personal user
+  ansible.builtin.user:
+    name: "{{ personal_user }}"
+    password: "{{ personal_password | password_hash('sha512') }}"
+    update_password: on_create
+    groups: wheel
+    append: true
+- name: Add personal user SSH public key
+  ansible.posix.authorized_key:
+    key: "{{ personal_pubkey }}"
+    user: "{{ personal_user }}"
