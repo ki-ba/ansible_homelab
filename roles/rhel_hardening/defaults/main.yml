@@ -9,3 +9,5 @@ rhel_hardening_blocked_modules:
   - tipc
   - usb-storage
   - firewire-core
+
+rhel_hardening_update_time: "04:00"
