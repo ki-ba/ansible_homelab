@@ -1,5 +1,9 @@
 group_vars/*
+!group_vars/rhelhosts
+group_vars/rhelhosts/*
 !group_vars/myhosts.yaml.example
+!group_vars/rhelhosts/vars.yaml.example
+!group_vars/rhelhosts/vault.yaml.example
 
 host_vars/*
 !host_vars/first-host-name.yaml.example
