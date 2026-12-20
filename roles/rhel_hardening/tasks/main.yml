@@ -59,3 +59,39 @@
     name: dnf-automatic.timer
     enabled: true
     state: started
+- name: Install firewalld
+  ansible.builtin.dnf:
+    name: firewalld
+    state: present
+- name: Enable and start firewalld
+  ansible.builtin.systemd_service:
+    name: firewalld
+    enabled: true
+    state: started
+- name: Get current firewalld whitelist
+  register: rhel_hardening_firewalld_current_services
+  ansible.posix.firewalld_info:
+    zones:
+      - public
+- name: Allow services through firewall
+  loop: "{{ rhel_hardening_firewall_services }}"
+  ansible.posix.firewalld:
+    service: "{{ item }}"
+    permanent: true
+    immediate: true
+    state: enabled
+- name: Disallow unwanted services through firewall
+  loop: "{{ rhel_hardening_firewalld_current_services.firewalld_info.zones.public.services | difference(rhel_hardening_firewall_services) }}"
+  ansible.posix.firewalld:
+    service: "{{ item }}"
+    permanent: true
+    immediate: true
+    state: disabled
+- name: Configure SELinux
+  register: rhel_hardening_selinux_result
+  ansible.posix.selinux:
+    policy: targeted
+    state: enforcing
+- name: Reboot if SELinux needs it
+  when: rhel_hardening_selinux_result.reboot_required
+  ansible.builtin.reboot:

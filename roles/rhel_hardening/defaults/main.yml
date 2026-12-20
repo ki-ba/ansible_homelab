@@ -11,3 +11,5 @@ rhel_hardening_blocked_modules:
   - firewire-core
 
 rhel_hardening_update_time: "04:00"
+rhel_hardening_firewall_services:
+  - ssh
