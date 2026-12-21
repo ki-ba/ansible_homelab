@@ -5,12 +5,15 @@
 - name: Kernel hardening
   ansible.builtin.import_tasks: kernel.yml
   tags: kernel
-- name: Automatic updates
-  ansible.builtin.import_tasks: updates.yml
-  tags: updates
+- name: Security packages + automatic updates
+  ansible.builtin.import_tasks: packages.yml
+  tags: packages
 - name: Firewall
   ansible.builtin.import_tasks: firewall.yml
   tags: firewall
 - name: SELinux
   ansible.builtin.import_tasks: selinux.yml
   tags: selinux
+- name: Passwords
+  ansible.builtin.import_tasks: passwords.yml
+  tags: passwords

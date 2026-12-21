@@ -10,6 +10,8 @@
     groups: "{{ rhel_hardening_ssh_allowed_group }}"
     append: true
 - name: Harden ssh configuration
+  tags:
+    - sshd_disable_root_login
   notify: Reload sshd
   ansible.builtin.template:
     src: 10-ssh-hardening.conf.j2

@@ -1,7 +1,10 @@
 ---
+# --- SSH (tasks/ssh.yml) ---
 rhel_hardening_ssh_allowed_group: sshusers
 rhel_hardening_ssh_allowed_users:
   - ansible
+
+# --- Kernel (tasks/kernel.yml) ---
 rhel_hardening_blocked_modules:
   - dccp
   - sctp
@@ -10,6 +13,19 @@ rhel_hardening_blocked_modules:
   - usb-storage
   - firewire-core
 
+# --- Packages (tasks/packages.yml) ---
 rhel_hardening_update_time: "04:00"
+
+# --- Firewall (tasks/firewall.yml) ---
 rhel_hardening_firewall_services:
   - ssh
+
+# --- Passwords (tasks/passwords.yml) ---
+rhel_hardening_minclass: 4
+rhel_hardening_pass_min_len: 15
+rhel_hardening_password_expire_max: 60
+# Negative values : minimum required count
+rhel_hardening_dcredit: -1
+rhel_hardening_ucredit: -1
+rhel_hardening_lcredit: -1
+rhel_hardening_ocredit: -1

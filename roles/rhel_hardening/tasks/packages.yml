@@ -1,9 +1,30 @@
 ---
+- name: Install sequoia-sq for GPG checks
+  tags:
+    - package_sequoia-sq_installed
+  ansible.builtin.dnf:
+    name: sequoia-sq
+    state: present
+- name: Configure GPG check for local packages
+  tags:
+    - ensure_gpgcheck_local_packages
+  community.general.ini_file:
+    owner: root
+    group: root
+    mode: '0644'
+    path: /etc/dnf/dnf.conf
+    section: main
+    option: localpkg_gpgcheck
+    value: '1'
 - name: Install dnf-automatic
+  tags:
+    - package_dnf-automatic_installed
   ansible.builtin.dnf:
     name: dnf-automatic
     state: present
 - name: Configure dnf-automatic
+  tags:
+    - dnf-automatic_apply_updates
   loop: [{option: apply_updates, value: "yes"}, {option: reboot, value: "when-needed"}]
   community.general.ini_file:
     owner: root
@@ -29,6 +50,8 @@
     src: dnf-automatic.timer.conf.j2
     dest: /etc/systemd/system/dnf-automatic.timer.d/override.conf
 - name: Enable and start dnf-automatic timer
+  tags:
+    - timer_dnf-automatic_enabled
   ansible.builtin.systemd_service:
     name: dnf-automatic.timer
     enabled: true
