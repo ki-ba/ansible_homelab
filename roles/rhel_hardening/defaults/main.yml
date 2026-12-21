@@ -23,9 +23,25 @@ rhel_hardening_firewall_services:
 # --- Passwords (tasks/passwords.yml) ---
 rhel_hardening_minclass: 4
 rhel_hardening_pass_min_len: 15
-rhel_hardening_password_expire_max: 60
+rhel_hardening_password_expire_max: 365
 # Negative values : minimum required count
 rhel_hardening_dcredit: -1
 rhel_hardening_ucredit: -1
 rhel_hardening_lcredit: -1
 rhel_hardening_ocredit: -1
+
+rhel_hardening_authselect_features:
+  - with-faillock
+  - with-pwhistory
+
+rhel_hardening_faillock_settings:
+  - name: deny
+    value: 3
+  - name: fail_interval
+    value: 900
+  - name: unlock_time
+    value: 900
+
+rhel_hardening_pwhistory_settings:
+  - name: remember
+    value: 2
