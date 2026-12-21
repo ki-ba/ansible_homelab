@@ -4,6 +4,8 @@
   roles:
     - rhel_base
     - rhel_hardening
-  tasks:
-    - name: Ping every host
-      ansible.builtin.ping:
+- name: Wireguard configuration
+  become: true
+  hosts: vpn
+  roles:
+    - rhel_wireguard

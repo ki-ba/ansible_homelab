@@ -1,0 +1,6 @@
+---
+# handlers file for roles/rhel_wireguard
+- name: Restart wg service
+  ansible.builtin.systemd_service:
+    name: wg-quick@wg0
+    state: restarted

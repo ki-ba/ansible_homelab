@@ -1,0 +1,13 @@
+# Managed by Ansible
+
+[Interface]
+Address = {{ rhel_wireguard_address }}
+ListenPort = {{ rhel_wireguard_port }}
+PrivateKey = {{ rhel_wireguard_private_key }}
+{% for peer in rhel_wireguard_peers %}
+
+[Peer]
+# {{ peer.name }}
+PublicKey = {{ peer.public_key }}
+AllowedIPs = {{ peer.ip }}/32
+{% endfor %}

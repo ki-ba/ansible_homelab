@@ -2,3 +2,4 @@
 rhsm_org_id:
 rhsm_activation_key:
 personal_password_hash:
+rhel_wireguard_private_key:

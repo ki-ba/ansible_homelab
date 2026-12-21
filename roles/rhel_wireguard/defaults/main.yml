@@ -1,0 +1,5 @@
+---
+# defaults file for rhel_wireguard
+rhel_wireguard_peers: []
+rhel_wireguard_address: 10.200.200.1/24
+rhel_wireguard_port: 51820 # firewalld configuration needs to be changed alongside this (rhel_hardening role)
