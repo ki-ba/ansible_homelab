@@ -1,0 +1,9 @@
+---
+- name: Configure SELinux
+  register: rhel_hardening_selinux_result
+  ansible.posix.selinux:
+    policy: targeted
+    state: enforcing
+- name: Reboot if SELinux needs it
+  when: rhel_hardening_selinux_result.reboot_required
+  ansible.builtin.reboot:

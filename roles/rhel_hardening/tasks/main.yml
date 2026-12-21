@@ -1,97 +1,16 @@
 ---
-- name: Create ssh_allowed group
-  ansible.builtin.group:
-    name: "{{ rhel_hardening_ssh_allowed_group }}"
-    state: present
-- name: Add users to allowed ssh group
-  loop: "{{ rhel_hardening_ssh_allowed_users }}"
-  ansible.builtin.user:
-    name: "{{ item }}"
-    groups: "{{ rhel_hardening_ssh_allowed_group }}"
-    append: true
-- name: Harden ssh configuration
-  notify: Reload sshd
-  ansible.builtin.template:
-    src: 10-ssh-hardening.conf.j2
-    dest: /etc/ssh/sshd_config.d/10-ssh-hardening.conf
-    owner: root
-    group: root
-    mode: '0644'
-    validate: /usr/sbin/sshd -t -f %s
-- name: Disable unused kernel modules
-  ansible.builtin.template:
-    src: hardening.conf.j2
-    dest: /etc/modprobe.d/hardening.conf
-    owner: root
-    group: root
-    mode: '0644'
-- name: Install dnf-automatic
-  ansible.builtin.dnf:
-    name: dnf-automatic
-    state: present
-- name: Configure dnf-automatic
-  loop: [{option: apply_updates, value: "yes"}, {option: reboot, value: "when-needed"}]
-  community.general.ini_file:
-    owner: root
-    group: root
-    mode: '0644'
-    path: /etc/dnf/automatic.conf
-    section: commands
-    option: "{{ item.option }}"
-    value: "{{ item.value }}"
-- name: Create dnf-automatic.timer.d directory
-  ansible.builtin.file:
-    path: /etc/systemd/system/dnf-automatic.timer.d
-    state: directory
-    owner: root
-    group: root
-    mode: '0755'
-- name: Set dnf-automatic update time
-  notify: Reload systemd and restart upgrade timer
-  ansible.builtin.template:
-    owner: root
-    group: root
-    mode: '0644'
-    src: dnf-automatic.timer.conf.j2
-    dest: /etc/systemd/system/dnf-automatic.timer.d/override.conf
-- name: Enable and start dnf-automatic timer
-  ansible.builtin.systemd_service:
-    name: dnf-automatic.timer
-    enabled: true
-    state: started
-- name: Install firewalld
-  ansible.builtin.dnf:
-    name: firewalld
-    state: present
-- name: Enable and start firewalld
-  ansible.builtin.systemd_service:
-    name: firewalld
-    enabled: true
-    state: started
-- name: Get current firewalld whitelist
-  register: rhel_hardening_firewalld_current_services
-  ansible.posix.firewalld_info:
-    zones:
-      - public
-- name: Allow services through firewall
-  loop: "{{ rhel_hardening_firewall_services }}"
-  ansible.posix.firewalld:
-    service: "{{ item }}"
-    permanent: true
-    immediate: true
-    state: enabled
-- name: Disallow unwanted services through firewall
-  loop: "{{ rhel_hardening_firewalld_current_services.firewalld_info.zones.public.services | difference(rhel_hardening_firewall_services) }}"
-  ansible.posix.firewalld:
-    service: "{{ item }}"
-    permanent: true
-    immediate: true
-    state: disabled
-- name: Configure SELinux
-  register: rhel_hardening_selinux_result
-  ansible.posix.selinux:
-    policy: targeted
-    state: enforcing
-- name: Reboot if SELinux needs it
-  when: rhel_hardening_selinux_result.reboot_required
-  ansible.builtin.reboot:
+- name: SSH hardening
+  ansible.builtin.import_tasks: ssh.yml
+  tags: ssh
+- name: Kernel hardening
+  ansible.builtin.import_tasks: kernel.yml
+  tags: kernel
+- name: Automatic updates
+  ansible.builtin.import_tasks: updates.yml
+  tags: updates
+- name: Firewall
+  ansible.builtin.import_tasks: firewall.yml
+  tags: firewall
+- name: SELinux
+  ansible.builtin.import_tasks: selinux.yml
+  tags: selinux
